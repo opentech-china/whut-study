@@ -1,5 +1,5 @@
 name: 试卷错误反馈
-description: 提交WHUT试卷中的错误（试题或答案）
+description: 提交WHUT资源共享平台试卷中的错误（试题或答案）
 title: "[试卷错误]: "
 labels: ["paper-error", "needs-verification"]
 projects: []
@@ -13,9 +13,9 @@ body:
         请仔细填写以下信息，以便我们快速定位和验证问题。
         
         ⚠️ **提交前请确认**：
-        - 您已[搜索现有issues](https://github.com/your-username/whut-study/issues?q=)，确认没有重复报告
+        - 您已搜索现有issues，确认没有重复报告
         - 您提供的信息足够具体和清晰
-        
+
   - type: input
     id: course-name
     attributes:
@@ -46,7 +46,6 @@ body:
         - 参考答案不完整
         - 题目/答案有歧义
         - 其他
-      default: 0
     validations:
       required: true
 
@@ -64,7 +63,6 @@ body:
         第3题选择题的答案为B，但根据教材第XX页的定义，正确答案应为C，因为...
         或
         第2题的题干中缺少条件"XX"，导致无法唯一确定答案...
-      value: ""
     validations:
       required: true
 
