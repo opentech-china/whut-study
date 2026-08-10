@@ -8,24 +8,12 @@ body:
       value: |
         感谢您帮助改进WHUT资源共享平台试卷质量！请尽可能详细地填写以下信息。
 
-  - type: dropdown
+  - type: input
     id: course
     attributes:
       label: 课程科目
-      options:
-        - 高等数学
-        - 线性代数
-        - 概率论与数理统计
-        - 大学物理
-        - 英语
-        - 思想政治理论
-        - 计算机基础
-        - 程序设计
-        - 数据结构
-        - 操作系统
-        - 数据库原理
-        - 计算机网络
-        - 其他
+      description: 请填写完整清晰且正确的科目名称
+      placeholder: 例如：高等数学A下/电路原理A上
     validations:
       required: true
 
