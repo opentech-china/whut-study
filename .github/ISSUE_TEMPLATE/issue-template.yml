@@ -1,132 +1,81 @@
-name: 试卷错误反馈
-description: 提交WHUT资源共享平台试卷中的错误（试题或答案）
-title: "[试卷错误]: "
-labels: ["paper-error", "needs-verification"]
-projects: []
-assignees: []
+name: 📝 试卷错误反馈
+description: 报告WHUT资源共享平台试卷中的试题或答案错误
+title: "[试卷错误] "
+labels: ["paper-error"]
 body:
   - type: markdown
     attributes:
       value: |
-        ## 📝 感谢您帮助改进WHUT资源共享平台试卷质量！
-        
-        请仔细填写以下信息，以便我们快速定位和验证问题。
-        
-        ⚠️ **提交前请确认**：
-        - 您已搜索现有issues，确认没有重复报告
-        - 您提供的信息足够具体和清晰
+        感谢您帮助改进WHUT资源共享平台试卷质量！请尽可能详细地填写以下信息。
+
+  - type: textarea
+    id: description
+    attributes:
+      label: 错误描述
+      description: 请清晰描述您发现的问题（试题错误、答案错误或其他）
+      placeholder: 例如：第3题选择题答案为B，但根据教材定义应为C
+    validations:
+      required: true
 
   - type: input
-    id: course-name
+    id: paper
     attributes:
-      label: 📚 课程名称/试卷名称
-      description: 请填写完整的课程名称或试卷标题
+      label: 试卷名称
+      description: 请填写完整的课程名称和考试时间
       placeholder: 例如：概率论与数理统计 2024-2025学年第一学期期末考试
     validations:
       required: true
 
   - type: input
-    id: question-number
+    id: question
     attributes:
-      label: 🔢 题目编号
-      description: 请明确题号，如"第3题"、"Section B, Q5"或"选择题第8题"
-      placeholder: 例如：第3题 或 Q3
+      label: 题目编号
+      description: 请明确题号
+      placeholder: 例如：第3题、Section B Q5
     validations:
       required: true
 
   - type: dropdown
     id: error-type
     attributes:
-      label: ⚠️ 错误类型
-      description: 请选择您发现的问题类型
+      label: 错误类型
       options:
-        - 试题表述错误（含错别字、语法问题）
-        - 试题条件缺失或矛盾
+        - 试题表述错误
         - 参考答案错误
-        - 参考答案不完整
+        - 题目条件缺失
         - 题目/答案有歧义
         - 其他
     validations:
       required: true
 
-  - type: textarea
-    id: error-description
-    attributes:
-      label: 📖 问题描述
-      description: |
-        请详细描述您发现的问题：
-        - 题目/答案哪里有问题？
-        - 为什么您认为这是错误的？（请提供理由、计算过程或参考依据）
-        - 如果有截图或照片，请上传到下方的"截图上传"区域
-      placeholder: |
-        例如：
-        第3题选择题的答案为B，但根据教材第XX页的定义，正确答案应为C，因为...
-        或
-        第2题的题干中缺少条件"XX"，导致无法唯一确定答案...
-    validations:
-      required: true
-
   - type: input
-    id: suggested-correction
+    id: suggestion
     attributes:
-      label: 💡 建议修正
-      description: 如果您知道正确的答案或表述，请在这里提供
-      placeholder: 例如：应将答案改为C，或将题干补充为"已知XX条件"
+      label: 建议修正
+      description: 如果您知道正确答案，请在此提供
+      placeholder: 例如：应改为C，或题干应补充"已知XX条件"
     validations:
       required: false
 
   - type: textarea
     id: reference
     attributes:
-      label: 📖 参考依据
-      description: 请提供支持您观点的参考来源（教材页码、课件章节、老师讲义等）
-      placeholder: 例如：教材《概率论》第2版，P.45 定义3.1
-    validations:
-      required: false
-
-  - type: input
-    id: contact
-    attributes:
-      label: 📧 联系方式
-      description: 如果需要进一步核实，我们如何联系您？（可选）
-      placeholder: 例如：email@example.com 或 @GitHub用户名
-    validations:
-      required: false
+      label: 参考依据
+      description: 如有教材、课件等参考来源，请注明
+      placeholder: 例如：教材《概率论》第2版 P.45
 
   - type: textarea
-    id: additional-info
-    attributes:
-      label: 📎 补充信息
-      description: 任何其他相关的信息，如考试时间、科目代码等
-      placeholder: 例如：科目代码：MATH2301，2024年6月考试
-    validations:
-      required: false
-
-  - type: checkboxes
-    id: confirmation
-    attributes:
-      label: ✅ 确认事项
-      description: 请确认您已遵守以下规范
-      options:
-        - label: 我已搜索现有issues，确认没有重复报告此问题
-          required: true
-        - label: 我提供的信息真实、准确，且不包含不文明或攻击性语言
-          required: true
-        - label: 我理解此issue仅用于试卷错误反馈，不用于一般学习咨询
-          required: true
-
-  - type: upload
     id: screenshots
     attributes:
-      label: 📷 上传截图/照片
-      description: 如果有截图、照片或PDF扫描件，请上传（可选）
-    validations:
-      required: false
+      label: 截图
+      description: 如有相关截图，请粘贴至此
 
-  - type: markdown
+  - type: checkboxes
+    id: terms
     attributes:
-      value: |
-        ---
-        ### 🙏 感谢您的贡献！
-        
-        提交后，维护人员会尽快审核并处理。如果问题被确认，我们会在试卷附注中记录修正信息。
+      label: 确认
+      options:
+        - label: 我已搜索现有Issues，确认没有重复报告此问题
+          required: true
+        - label: 我提供的信息真实准确，不包含不文明语言
+          required: true
