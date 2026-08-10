@@ -33,8 +33,8 @@ body:
     id: paper
     attributes:
       label: 试卷名称
-      description: 请填写完整的课程名称和考试时间
-      placeholder: 例如：概率论与数理统计 2024-2025学年第一学期期末考试
+      description: 请填写完整文件名称
+      placeholder: 例如：2021-2022-1 复变函数与积分变换B
     validations:
       required: true
 
@@ -43,7 +43,7 @@ body:
     attributes:
       label: 题目编号
       description: 请明确题号
-      placeholder: 例如：第3题、Section B Q5
+      placeholder: 例如：选择题第12题
     validations:
       required: true
 
@@ -52,9 +52,9 @@ body:
     attributes:
       label: 错误类型
       options:
-        - 试题表述错误
+        - 试题重制错误
         - 参考答案错误
-        - 题目条件缺失
+        - 参考解析错误
         - 题目/答案有歧义
         - 其他
     validations:
@@ -64,8 +64,8 @@ body:
     id: description
     attributes:
       label: 错误描述
-      description: 请清晰描述您发现的问题（试题错误、答案错误或其他）
-      placeholder: 例如：第3题选择题答案为B，但根据教材定义应为C
+      description: 请清晰详细的描述您发现的问题（试题错误、答案错误或其他）
+      placeholder: 例如：第12题选择题答案为B，实际为C
     validations:
       required: true
 
@@ -73,8 +73,8 @@ body:
     id: suggestion
     attributes:
       label: 建议修正
-      description: 如果您知道正确答案，请在此提供
-      placeholder: 例如：应改为C，或题干应补充"已知XX条件"
+      description: 如果您知道正确答案或解析，请在此提供（推荐markdown）
+      placeholder: 例如：应改为C，题干应补充"已知XX条件"
     validations:
       required: false
 
